@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<h2>Add Organization Unit</h2>
+
+<p th:if="${success}" style="color:green" th:text="${success}"></p>
+<p th:if="${error}" style="color:red" th:text="${error}"></p>
+
+<form th:action="@{/ou/add}" th:object="${ou}" method="post">
+    Unit Id <input th:field="*{unitId}"/><br/><br/>
+    Name* <input th:field="*{name}"/><br/><br/>
+    Description <textarea th:field="*{description}"></textarea><br/><br/>
+    <button type="submit">Save</button>
+</form>
+</body>
+</html>
